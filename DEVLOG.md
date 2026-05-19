@@ -62,3 +62,46 @@
 
 ### Open issues
 - No known blockers.
+
+## 2026-05-19 — Phase 2: System tray shell
+
+### Completed
+- Enabled the Tauri `tray-icon` feature.
+- Added a system tray/menu bar icon using the default app icon.
+- Added tray menu items:
+  - `Open GitHub Radar`
+  - `Refresh`
+  - `Quit`
+- Left-clicking the tray icon opens and focuses the main window.
+- `Open GitHub Radar` opens and focuses the main window.
+- `Refresh` writes a placeholder log message only.
+- `Quit` exits the app.
+- Set the main window size to `420x620`.
+- Set the main window to start hidden.
+- Closing the main window now hides it instead of exiting the app.
+
+### Commands run
+- `npm run typecheck`
+- `npm run tauri dev`
+- `git status`
+- `git diff`
+
+### Validation
+- `npm run typecheck`: passed.
+- `npm run tauri dev`: passed; app compiled and launched.
+- `git status`: passed.
+- `git diff`: passed.
+
+### Files changed
+- `src-tauri/Cargo.toml`
+- `src-tauri/src/lib.rs`
+- `src-tauri/tauri.conf.json`
+- `DEVLOG.md`
+
+### Status
+- Tray/menu bar implementation compiled successfully.
+- No database, GitHub API, rankings, AI summaries, or frontend UI changes were added.
+- Ready to enter Phase 3 after user approval.
+
+### Open issues
+- Tray visibility and click behavior require manual visual confirmation in the running desktop session.
