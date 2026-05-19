@@ -384,3 +384,59 @@
 
 ### Open issues
 - No known blockers.
+
+## 2026-05-19 — Phase 8: MVP core flow test and minimal fixes
+
+### Completed
+- Verified the app starts with `npm run tauri dev`.
+- Verified Tauri tray/window code paths are present:
+  - tray icon creation
+  - left-click opens the main window
+  - close hides the window with `prevent_close()`
+  - `Quit` exits the app
+- Verified local SQLite database is created under app support data.
+- Verified tables exist:
+  - `repositories`
+  - `repo_snapshots`
+  - `repo_rankings`
+  - `saved_repositories`
+  - `ignored_repositories`
+  - `settings`
+- Verified GitHub Token settings code path reads and writes the local `settings` table.
+- Verified Refresh UI path connects GitHub API fetch, ranking calculation, and current tab reload.
+- Verified Save, Ignore, and Open GitHub buttons are connected to real services.
+- Verified `N/A` display path is used when `starGrowth` is `null`.
+
+### Minimal fixes
+- Removed duplicate `createTodaySnapshot()` call from the Refresh path because `calculateAllRankings()` already creates today's snapshot.
+- Changed GitHub candidate queries from concurrent `Promise.all` requests to sequential requests so the request interval is respected.
+
+### Commands run
+- `npm run typecheck`
+- `npm run tauri dev`
+- `git status`
+- `git diff`
+- `sqlite3 ~/Library/Application Support/com.mac.github-radar/github-radar.db .tables`
+- SQLite row-count query for MVP tables.
+
+### Validation
+- `npm run typecheck`: passed.
+- `npm run tauri dev`: passed.
+- `git status`: passed.
+- `git diff`: passed.
+- SQLite schema exists.
+
+### Files changed
+- `src/services/github.ts`
+- `src/store/useRadarStore.ts`
+- `DEVLOG.md`
+
+### Status
+- Core code path is wired: GitHub API → SQLite → Snapshot → Ranking → UI.
+- No fake historical growth is generated; first-run historical growth remains `N/A`.
+- No AI summary, content creation, new feature, or large refactor was added.
+- Ready to enter Phase 9 after user approval.
+
+### Open issues
+- Database row counts are currently zero until the user triggers Refresh in the desktop UI or provides a token and refreshes.
+- Manual visual confirmation is still needed for tray icon visibility, click-to-open, close-to-hide, Quit, Save, Ignore, and Open GitHub in the desktop session.

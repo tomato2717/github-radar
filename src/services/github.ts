@@ -104,19 +104,21 @@ export async function searchRepositories(params: SearchRepositoriesParams) {
 }
 
 export async function fetchTrendingCandidates() {
-  const results = await Promise.all(
-    DEFAULT_QUERIES.map((query) => searchRepositories({ query, sort: "stars", order: "desc" })),
-  );
+  const results: GitHubSearchResponse[] = [];
+
+  for (const query of DEFAULT_QUERIES) {
+    results.push(await searchRepositories({ query, sort: "stars", order: "desc" }));
+  }
 
   return dedupeGitHubRepositories(results.flatMap((result) => result.items));
 }
 
 export async function fetchAIRepositories() {
-  const results = await Promise.all(
-    ["topic:ai", "topic:llm", "topic:agent", "topic:mcp"].map((query) =>
-      searchRepositories({ query, sort: "stars", order: "desc" }),
-    ),
-  );
+  const results: GitHubSearchResponse[] = [];
+
+  for (const query of ["topic:ai", "topic:llm", "topic:agent", "topic:mcp"]) {
+    results.push(await searchRepositories({ query, sort: "stars", order: "desc" }));
+  }
 
   return dedupeGitHubRepositories(results.flatMap((result) => result.items));
 }

@@ -7,7 +7,7 @@ import {
   saveRepositoryToFavorites,
 } from "../services/database";
 import { fetchAndSaveRepositories } from "../services/github";
-import { calculateAllRankings, createTodaySnapshot } from "../services/ranking";
+import { calculateAllRankings } from "../services/ranking";
 import { getGitHubToken, updateGitHubToken } from "../services/settings";
 import type { RankedRepository } from "../types/repository";
 import type { RadarTab } from "../types/ui";
@@ -72,7 +72,6 @@ export const useRadarStore = create<RadarState>((set, get) => ({
 
     try {
       await fetchAndSaveRepositories();
-      await createTodaySnapshot();
       await calculateAllRankings();
       await get().loadCurrentTab();
       set({ lastUpdated: new Date().toISOString(), isRefreshing: false });
