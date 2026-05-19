@@ -440,3 +440,43 @@
 ### Open issues
 - Database row counts are currently zero until the user triggers Refresh in the desktop UI or provides a token and refreshes.
 - Manual visual confirmation is still needed for tray icon visibility, click-to-open, close-to-hide, Quit, Save, Ignore, and Open GitHub in the desktop session.
+
+## 2026-05-19 — Phase 9: README and project documentation
+
+### Completed
+- Expanded README with:
+  - project introduction
+  - feature list
+  - technical stack
+  - dependency installation
+  - local startup instructions
+  - GitHub Token configuration
+  - development commands
+  - build/package command
+  - FAQ
+  - roadmap
+- Added `.env.example` documenting the optional GitHub token reference.
+- Reviewed package scripts; no script changes were needed.
+
+### Commands run
+- `npm run typecheck`
+- `git status`
+- `git diff`
+
+### Validation
+- `npm run typecheck`: passed.
+- `git status`: passed.
+- `git diff`: passed.
+
+### Files changed
+- `README.md`
+- `.env.example`
+- `DEVLOG.md`
+
+### Status
+- Documentation is ready for MVP handoff.
+- No business code, UI, database schema, or feature logic was changed.
+- Ready to enter Phase 10 after user approval.
+
+### Open issues
+- No known blockers.
