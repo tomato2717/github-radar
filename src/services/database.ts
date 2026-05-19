@@ -257,6 +257,74 @@ export async function getSnapshots(repoId: number) {
   }
 }
 
+export async function getRepositories() {
+  try {
+    const db = await getDatabase();
+    const rows = await db.select<RepositoryRecord[]>(`
+      SELECT
+        id,
+        github_id as githubId,
+        full_name as fullName,
+        owner,
+        name,
+        description,
+        html_url as htmlUrl,
+        language,
+        topics,
+        license,
+        stars,
+        forks,
+        open_issues as openIssues,
+        created_at as createdAt,
+        pushed_at as pushedAt,
+        updated_at as updatedAt,
+        avatar_url as avatarUrl
+      FROM repositories
+    `);
+
+    return rows.map(toRepository);
+  } catch (error) {
+    console.error("Failed to get repositories", error);
+    throw error;
+  }
+}
+
+export async function getSnapshotByDate(repoId: number, snapshotDate: string) {
+  try {
+    const db = await getDatabase();
+    const rows = await db.select<RepoSnapshot[]>(
+      `
+        SELECT
+          id,
+          repo_id as repoId,
+          stars,
+          forks,
+          open_issues as openIssues,
+          snapshot_date as snapshotDate
+        FROM repo_snapshots
+        WHERE repo_id = ? AND snapshot_date = ?
+        LIMIT 1
+      `,
+      [repoId, snapshotDate],
+    );
+
+    return rows[0] ?? null;
+  } catch (error) {
+    console.error("Failed to get snapshot by date", error);
+    throw error;
+  }
+}
+
+export async function clearRankings(period: RankingPeriod) {
+  try {
+    const db = await getDatabase();
+    await db.execute("DELETE FROM repo_rankings WHERE period = ?", [period]);
+  } catch (error) {
+    console.error("Failed to clear rankings", error);
+    throw error;
+  }
+}
+
 export async function saveRanking(ranking: RepoRanking) {
   try {
     const db = await getDatabase();

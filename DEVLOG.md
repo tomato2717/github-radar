@@ -222,3 +222,53 @@
 
 ### Open issues
 - GitHub API fetching is implemented as a service but not yet wired to a UI action.
+
+## 2026-05-19 — Phase 5: Star snapshots and ranking calculation
+
+### Completed
+- Added ranking periods `ai` and `new`.
+- Added database query helpers:
+  - `getRepositories()`
+  - `getSnapshotByDate()`
+  - `clearRankings()`
+- Added `src/services/ranking.ts`.
+- Implemented ranking functions:
+  - `createTodaySnapshot()`
+  - `calculateDailyRanking()`
+  - `calculateWeeklyRanking()`
+  - `calculateMonthlyRanking()`
+  - `calculateAIRanking()`
+  - `calculateNewRisingRanking()`
+  - `calculateAllRankings()`
+- Daily, weekly, and monthly growth use real snapshots only.
+- Missing historical snapshots produce `null` star growth for N/A display later.
+- AI ranking filters by name, description, and topics keywords.
+- New & Rising filters repositories created within 90 days with more than 100 stars and positive historical growth.
+- Ranking results are written to `repo_rankings`.
+
+### Commands run
+- `npm run typecheck`
+- `npm run tauri dev`
+- `git status`
+- `git diff`
+
+### Validation
+- `npm run typecheck`: passed.
+- `npm run tauri dev`: passed; app launched with ranking service present.
+- `git status`: passed.
+- `git diff`: passed.
+
+### Files changed
+- `src/services/database.ts`
+- `src/services/ranking.ts`
+- `src/types/ranking.ts`
+- `DEVLOG.md`
+
+### Status
+- No fake historical growth is generated.
+- Ranking calculations write to `repo_rankings`.
+- No UI, AI summary, tray logic, or GitHub fetch rule changes were added.
+- Ready to enter Phase 6 after user approval.
+
+### Open issues
+- Ranking service is not yet wired to UI or refresh actions.

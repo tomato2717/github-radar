@@ -1,4 +1,4 @@
-export type RankingPeriod = "today" | "week" | "month";
+export type RankingPeriod = "today" | "week" | "month" | "ai" | "new";
 
 export type RepoRanking = {
   id?: number;
