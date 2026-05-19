@@ -17,6 +17,12 @@ npm run typecheck
 npm run tauri dev
 ```
 
+## GitHub Token
+
+GitHub Radar reads an optional GitHub token from the local SQLite `settings` table using the key `github_token`.
+
+Without a token, GitHub REST API requests still run but use the lower unauthenticated rate limit.
+
 ## MVP Scope
 
-The current phase only initializes the project scaffold. Tray behavior, SQLite, GitHub API integration, rankings, and AI summaries are intentionally not implemented yet.
+The current MVP includes the desktop shell, local SQLite storage, and GitHub REST API fetching. Ranking calculations, AI summaries, and content generation are intentionally not implemented yet.

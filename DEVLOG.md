@@ -169,3 +169,56 @@
 
 ### Open issues
 - No known blockers.
+
+## 2026-05-19 — Phase 4: GitHub REST API fetching
+
+### Completed
+- Added GitHub REST API types.
+- Added settings helper for reading and updating the optional GitHub token from the SQLite `settings` table.
+- Added GitHub repository search using the REST API search endpoint.
+- Added default candidate queries:
+  - `stars:>100 pushed:>recent 30 days`
+  - `language:TypeScript stars:>100`
+  - `language:Python stars:>100`
+  - `language:Go stars:>100`
+  - `language:Rust stars:>100`
+  - `topic:ai`
+  - `topic:llm`
+  - `topic:agent`
+  - `topic:mcp`
+- Added `fetchTrendingCandidates()`.
+- Added `fetchAIRepositories()`.
+- Added `fetchNewRisingRepositories()`.
+- Added `normalizeRepository()`.
+- Added `fetchAndSaveRepositories()` to save normalized repositories into SQLite.
+- Added a short request interval and five-minute in-memory response cache.
+- Added unauthenticated rate-limit warning when no GitHub token is configured.
+- Updated README with GitHub token configuration notes.
+
+### Commands run
+- `npm run typecheck`
+- `npm run tauri dev`
+- `git status`
+- `git diff`
+
+### Validation
+- `npm run typecheck`: passed.
+- `npm run tauri dev`: passed; app launched with the new GitHub API module present.
+- `git status`: passed.
+- `git diff`: passed.
+
+### Files changed
+- `README.md`
+- `src/services/github.ts`
+- `src/services/settings.ts`
+- `src/types/github.ts`
+- `DEVLOG.md`
+
+### Status
+- GitHub Token is supported through the local `settings` table key `github_token`.
+- Fetched repositories can be normalized and saved to the `repositories` table.
+- No ranking calculation, AI summary, frontend business UI, or content creation logic was added.
+- Ready to enter Phase 5 after user approval.
+
+### Open issues
+- GitHub API fetching is implemented as a service but not yet wired to a UI action.
