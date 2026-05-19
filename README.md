@@ -19,9 +19,11 @@ npm run tauri dev
 
 ## GitHub Token
 
-GitHub Radar reads an optional GitHub token from the local SQLite `settings` table using the key `github_token`.
+Open Settings in the app window and paste a GitHub personal access token to increase GitHub REST API request limits.
 
-Without a token, GitHub REST API requests still run but use the lower unauthenticated rate limit.
+GitHub Radar stores the token only in the local SQLite `settings` table using the key `github_token`. The token is not uploaded or printed in logs.
+
+Without a token, GitHub REST API requests still run but the app shows that the unauthenticated request limit is lower.
 
 ## MVP Scope
 

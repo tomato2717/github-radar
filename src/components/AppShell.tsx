@@ -13,6 +13,7 @@ export function AppShell() {
   const isLoading = useRadarStore((state) => state.isLoading);
   const isRefreshing = useRadarStore((state) => state.isRefreshing);
   const isSettingsOpen = useRadarStore((state) => state.isSettingsOpen);
+  const isSavingSettings = useRadarStore((state) => state.isSavingSettings);
   const lastUpdated = useRadarStore((state) => state.lastUpdated);
   const searchQuery = useRadarStore((state) => state.searchQuery);
   const repositories = useRadarStore(selectFilteredRepositories);
@@ -75,6 +76,7 @@ export function AppShell() {
 
       <SettingsModal
         isOpen={isSettingsOpen}
+        isSaving={isSavingSettings}
         onClose={closeSettings}
         onSave={() => void saveGitHubToken()}
         onTokenChange={setGitHubToken}

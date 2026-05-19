@@ -1,12 +1,13 @@
 type SettingsModalProps = {
   isOpen: boolean;
   token: string;
+  isSaving: boolean;
   onClose: () => void;
   onSave: () => void;
   onTokenChange: (token: string) => void;
 };
 
-export function SettingsModal({ isOpen, token, onClose, onSave, onTokenChange }: SettingsModalProps) {
+export function SettingsModal({ isOpen, token, isSaving, onClose, onSave, onTokenChange }: SettingsModalProps) {
   if (!isOpen) {
     return null;
   }
@@ -35,10 +36,17 @@ export function SettingsModal({ isOpen, token, onClose, onSave, onTokenChange }:
           type="password"
           value={token}
         />
-        <p className="mt-2 text-xs leading-5 text-slate-500">Without a token, GitHub requests use the lower unauthenticated rate limit.</p>
+        <p className="mt-2 text-xs leading-5 text-slate-500">
+          Token 只保存在本地 SQLite settings 表，不会上传。未配置 Token，GitHub API 请求额度较低。
+        </p>
 
-        <button className="mt-5 w-full rounded-2xl bg-violet-400 px-4 py-3 text-sm font-semibold text-slate-950" onClick={onSave} type="button">
-          Save Settings
+        <button
+          className="mt-5 w-full rounded-2xl bg-violet-400 px-4 py-3 text-sm font-semibold text-slate-950 disabled:opacity-60"
+          disabled={isSaving}
+          onClick={onSave}
+          type="button"
+        >
+          {isSaving ? "Saving..." : "Save Settings"}
         </button>
       </div>
     </div>

@@ -21,6 +21,7 @@ type RadarState = {
   error: string | null;
   lastUpdated: string | null;
   isSettingsOpen: boolean;
+  isSavingSettings: boolean;
   githubToken: string;
   setActiveTab: (tab: RadarTab) => Promise<void>;
   setSearchQuery: (query: string) => void;
@@ -44,6 +45,7 @@ export const useRadarStore = create<RadarState>((set, get) => ({
   error: null,
   lastUpdated: null,
   isSettingsOpen: false,
+  isSavingSettings: false,
   githubToken: "",
 
   setActiveTab: async (tab) => {
@@ -102,8 +104,14 @@ export const useRadarStore = create<RadarState>((set, get) => ({
   setGitHubToken: (token) => set({ githubToken: token }),
 
   saveGitHubToken: async () => {
-    await updateGitHubToken(get().githubToken);
-    set({ isSettingsOpen: false });
+    set({ isSavingSettings: true, error: null });
+
+    try {
+      await updateGitHubToken(get().githubToken);
+      set({ isSettingsOpen: false, isSavingSettings: false });
+    } catch (error) {
+      set({ error: getErrorMessage(error), isSavingSettings: false });
+    }
   },
 }));
 

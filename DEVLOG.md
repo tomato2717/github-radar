@@ -345,3 +345,42 @@
 ### Open issues
 - Tray Refresh still logs a placeholder and is not wired to the UI refresh pipeline.
 - Full visual interaction still needs manual confirmation in the desktop window.
+
+## 2026-05-19 — Phase 7: GitHub Token settings
+
+### Completed
+- Confirmed GitHub Token input exists in `SettingsModal`.
+- Added settings save loading state.
+- GitHub Token is read from the local `settings` table when opening Settings.
+- GitHub Token is saved to the local `settings` table with key `github_token`.
+- GitHub REST API requests automatically use the saved token when present.
+- Settings modal now shows the warning: `未配置 Token，GitHub API 请求额度较低。`
+- README now documents that the token is local-only and is not printed in logs.
+
+### Commands run
+- `npm run typecheck`
+- `npm run tauri dev`
+- `git status`
+- `git diff`
+
+### Validation
+- `npm run typecheck`: passed.
+- `npm run tauri dev`: passed; app launched with Token settings changes.
+- `git status`: passed.
+- `git diff`: passed.
+
+### Files changed
+- `README.md`
+- `src/components/AppShell.tsx`
+- `src/components/SettingsModal.tsx`
+- `src/store/useRadarStore.ts`
+- `DEVLOG.md`
+
+### Status
+- Token can be saved locally.
+- GitHub API reads and uses the saved token.
+- No OpenAI settings, AI summaries, account system, ranking algorithm changes, or cloud sync were added.
+- Ready to enter Phase 8 after user approval.
+
+### Open issues
+- No known blockers.
