@@ -105,3 +105,67 @@
 
 ### Open issues
 - Tray visibility and click behavior require manual visual confirmation in the running desktop session.
+
+## 2026-05-19 — Phase 3: SQLite database module
+
+### Completed
+- Added Tauri SQL plugin with SQLite support.
+- Added SQL permissions for loading, selecting, and executing database statements.
+- Added database initialization on app bootstrap.
+- Added local SQLite schema creation for:
+  - `repositories`
+  - `repo_snapshots`
+  - `repo_rankings`
+  - `saved_repositories`
+  - `ignored_repositories`
+  - `settings`
+- Added TypeScript types for repositories, snapshots, rankings, and settings.
+- Added database service functions:
+  - `initDatabase()`
+  - `saveRepository()`
+  - `getRepositoryByFullName()`
+  - `saveSnapshot()`
+  - `getSnapshots()`
+  - `saveRanking()`
+  - `getRankings()`
+  - `saveRepositoryToFavorites()`
+  - `ignoreRepository()`
+  - `getSetting()`
+  - `updateSetting()`
+- Stored repository `topics` as a JSON string.
+- Added error handling around database operations.
+
+### Commands run
+- `npm install @tauri-apps/plugin-sql`
+- `npm run typecheck`
+- `npm run tauri dev`
+- `git status`
+- `git diff`
+
+### Validation
+- `npm run typecheck`: passed.
+- `npm run tauri dev`: passed; SQLite plugin compiled and app launched.
+- `git status`: passed.
+- `git diff`: passed.
+
+### Files changed
+- `package.json`
+- `package-lock.json`
+- `src-tauri/Cargo.toml`
+- `src-tauri/Cargo.lock`
+- `src-tauri/capabilities/default.json`
+- `src-tauri/src/lib.rs`
+- `src/main.tsx`
+- `src/services/database.ts`
+- `src/types/repository.ts`
+- `src/types/ranking.ts`
+- `src/types/settings.ts`
+- `DEVLOG.md`
+
+### Status
+- Database initializes when the app starts.
+- No GitHub API, ranking calculation, frontend business UI, or AI summary logic was added.
+- Ready to enter Phase 4 after user approval.
+
+### Open issues
+- No known blockers.
