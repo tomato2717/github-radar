@@ -4,6 +4,8 @@ import { RepoList } from "./RepoList";
 import { SearchBar } from "./SearchBar";
 import { SettingsModal } from "./SettingsModal";
 import { TabBar } from "./TabBar";
+import { translations } from "../i18n";
+import type { Language } from "../i18n";
 import { selectFilteredRepositories, useRadarStore } from "../store/useRadarStore";
 
 export function AppShell() {
@@ -15,11 +17,13 @@ export function AppShell() {
   const isSettingsOpen = useRadarStore((state) => state.isSettingsOpen);
   const isSavingSettings = useRadarStore((state) => state.isSavingSettings);
   const lastUpdated = useRadarStore((state) => state.lastUpdated);
+  const language = useRadarStore((state) => state.language);
   const searchQuery = useRadarStore((state) => state.searchQuery);
   const repositories = useRadarStore(selectFilteredRepositories);
   const closeSettings = useRadarStore((state) => state.closeSettings);
   const ignoreRepository = useRadarStore((state) => state.ignoreRepository);
   const loadCurrentTab = useRadarStore((state) => state.loadCurrentTab);
+  const loadLanguage = useRadarStore((state) => state.loadLanguage);
   const openRepository = useRadarStore((state) => state.openRepository);
   const openSettings = useRadarStore((state) => state.openSettings);
   const refresh = useRadarStore((state) => state.refresh);
@@ -27,11 +31,14 @@ export function AppShell() {
   const saveRepository = useRadarStore((state) => state.saveRepository);
   const setActiveTab = useRadarStore((state) => state.setActiveTab);
   const setGitHubToken = useRadarStore((state) => state.setGitHubToken);
+  const setLanguage = useRadarStore((state) => state.setLanguage);
   const setSearchQuery = useRadarStore((state) => state.setSearchQuery);
+  const t = translations[language];
 
   useEffect(() => {
+    void loadLanguage();
     void loadCurrentTab();
-  }, [loadCurrentTab]);
+  }, [loadCurrentTab, loadLanguage]);
 
   return (
     <main className="relative flex h-screen w-screen flex-col overflow-hidden bg-[#090a0f] text-slate-100">
@@ -41,21 +48,21 @@ export function AppShell() {
         <header className="flex items-start justify-between gap-3">
           <div>
             <h1 className="text-xl font-semibold tracking-tight">GitHub Radar</h1>
-            <p className="mt-1 text-xs text-slate-500">Last updated {formatLastUpdated(lastUpdated)}</p>
+            <p className="mt-1 text-xs text-slate-500">{t.app.lastUpdated} {formatLastUpdated(lastUpdated, language, t.app.never)}</p>
           </div>
           <div className="flex gap-2">
             <button className="rounded-xl bg-violet-400 px-3 py-2 text-xs font-semibold text-slate-950 disabled:opacity-60" disabled={isRefreshing} onClick={refresh} type="button">
-              {isRefreshing ? "Refreshing" : "Refresh"}
+              {isRefreshing ? t.app.refreshing : t.app.refresh}
             </button>
             <button className="rounded-xl border border-white/10 px-3 py-2 text-xs font-medium text-slate-300 hover:bg-white/10" onClick={openSettings} type="button">
-              Settings
+              {t.app.settings}
             </button>
           </div>
         </header>
 
         <div className="mt-4 space-y-3">
-          <TabBar activeTab={activeTab} onTabChange={(tab) => void setActiveTab(tab)} />
-          <SearchBar onChange={setSearchQuery} value={searchQuery} />
+          <TabBar activeTab={activeTab} labels={t.tabs} onTabChange={(tab) => void setActiveTab(tab)} />
+          <SearchBar onChange={setSearchQuery} placeholder={t.search.placeholder} value={searchQuery} />
         </div>
 
         {error && <div className="mt-3 rounded-2xl border border-red-400/20 bg-red-500/10 px-4 py-3 text-xs text-red-200">{error}</div>}
@@ -65,10 +72,12 @@ export function AppShell() {
             <LoadingState />
           ) : (
             <RepoList
+              language={language}
               onIgnore={(repoId) => void ignoreRepository(repoId)}
               onOpen={(url) => void openRepository(url)}
               onSave={(repoId) => void saveRepository(repoId)}
               repositories={repositories}
+              text={{ empty: t.empty, repo: t.repo }}
             />
           )}
         </div>
@@ -77,21 +86,24 @@ export function AppShell() {
       <SettingsModal
         isOpen={isSettingsOpen}
         isSaving={isSavingSettings}
+        language={language}
         onClose={closeSettings}
+        onLanguageChange={(nextLanguage) => void setLanguage(nextLanguage)}
         onSave={() => void saveGitHubToken()}
         onTokenChange={setGitHubToken}
+        text={t.settings}
         token={githubToken}
       />
     </main>
   );
 }
 
-function formatLastUpdated(value: string | null) {
+function formatLastUpdated(value: string | null, language: Language, never: string) {
   if (!value) {
-    return "never";
+    return never;
   }
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat(language, {
     hour: "2-digit",
     minute: "2-digit",
     month: "short",

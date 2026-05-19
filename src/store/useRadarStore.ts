@@ -7,8 +7,10 @@ import {
   saveRepositoryToFavorites,
 } from "../services/database";
 import { fetchAndSaveRepositories } from "../services/github";
+import { DEFAULT_LANGUAGE, isLanguage } from "../i18n";
+import type { Language } from "../i18n";
 import { calculateAllRankings } from "../services/ranking";
-import { getGitHubToken, updateGitHubToken } from "../services/settings";
+import { getGitHubToken, getLanguage, updateGitHubToken, updateLanguage } from "../services/settings";
 import type { RankedRepository } from "../types/repository";
 import type { RadarTab } from "../types/ui";
 
@@ -23,6 +25,7 @@ type RadarState = {
   isSettingsOpen: boolean;
   isSavingSettings: boolean;
   githubToken: string;
+  language: Language;
   setActiveTab: (tab: RadarTab) => Promise<void>;
   setSearchQuery: (query: string) => void;
   loadCurrentTab: () => Promise<void>;
@@ -34,6 +37,8 @@ type RadarState = {
   closeSettings: () => void;
   setGitHubToken: (token: string) => void;
   saveGitHubToken: () => Promise<void>;
+  loadLanguage: () => Promise<void>;
+  setLanguage: (language: Language) => Promise<void>;
 };
 
 export const useRadarStore = create<RadarState>((set, get) => ({
@@ -47,6 +52,7 @@ export const useRadarStore = create<RadarState>((set, get) => ({
   isSettingsOpen: false,
   isSavingSettings: false,
   githubToken: "",
+  language: DEFAULT_LANGUAGE,
 
   setActiveTab: async (tab) => {
     set({ activeTab: tab });
@@ -111,6 +117,19 @@ export const useRadarStore = create<RadarState>((set, get) => ({
     } catch (error) {
       set({ error: getErrorMessage(error), isSavingSettings: false });
     }
+  },
+
+  loadLanguage: async () => {
+    const language = await getLanguage();
+
+    if (isLanguage(language)) {
+      set({ language });
+    }
+  },
+
+  setLanguage: async (language) => {
+    set({ language });
+    await updateLanguage(language);
   },
 }));
 

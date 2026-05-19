@@ -9,6 +9,7 @@ GitHub Radar is a desktop menu bar / system tray app for discovering GitHub repo
 - Today / Week / Month / AI / New / Saved tabs.
 - GitHub REST API repository discovery.
 - Optional GitHub Token support.
+- English / Simplified Chinese language switching.
 - Local SQLite cache and settings storage.
 - Repository Star snapshots.
 - Daily, weekly, monthly, AI, and new rising ranking calculations.
@@ -59,7 +60,8 @@ To configure a token:
 2. Open the app window from the tray/menu bar icon.
 3. Click `Settings`.
 4. Paste a GitHub personal access token.
-5. Click `Save Settings`.
+5. Optionally choose English or Simplified Chinese from the language selector.
+6. Click `Save Settings`.
 
 The token is stored only in the local SQLite `settings` table using the key `github_token`. It is not uploaded and should not be printed in logs.
 

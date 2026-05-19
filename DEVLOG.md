@@ -520,3 +520,54 @@
 
 ### Open issues
 - No known blockers.
+
+## 2026-05-19 — Phase 11: Language switching
+
+### Completed
+- Added a lightweight local i18n module for English and Simplified Chinese.
+- Added language persistence using the existing SQLite `settings` table with key `language`.
+- Added Zustand language state and actions.
+- Added a language selector to Settings.
+- Translated visible MVP UI text for:
+  - app header and refresh/settings buttons
+  - tabs
+  - search placeholder
+  - empty state
+  - repository cards
+  - settings modal
+- Updated date and compact number formatting to use the selected language locale.
+- Updated README to mention language switching.
+
+### Commands run
+- `npm run typecheck`
+- `npm run tauri dev`
+- `git status`
+- `git diff`
+
+### Validation
+- `npm run typecheck`: passed.
+- `npm run tauri dev`: passed; app compiled and launched in a bounded validation run.
+- `git status`: passed.
+- `git diff`: passed.
+
+### Files changed
+- `README.md`
+- `DEVLOG.md`
+- `src/i18n/index.ts`
+- `src/services/settings.ts`
+- `src/store/useRadarStore.ts`
+- `src/types/ui.ts`
+- `src/components/AppShell.tsx`
+- `src/components/TabBar.tsx`
+- `src/components/SearchBar.tsx`
+- `src/components/RepoList.tsx`
+- `src/components/RepoCard.tsx`
+- `src/components/EmptyState.tsx`
+- `src/components/SettingsModal.tsx`
+
+### Status
+- Language can be switched from Settings and persists locally.
+- No database schema, GitHub API, ranking logic, AI functionality, or packaging config was changed.
+
+### Open issues
+- Manual visual confirmation in the desktop window is still pending.
