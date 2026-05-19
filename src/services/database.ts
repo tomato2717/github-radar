@@ -1,6 +1,6 @@
 import Database from "@tauri-apps/plugin-sql";
 import type { RepoRanking, RankingPeriod } from "../types/ranking";
-import type { Repository, RepositoryRecord, RepoSnapshot } from "../types/repository";
+import type { RankedRepository, Repository, RepositoryRecord, RepoSnapshot } from "../types/repository";
 
 const DATABASE_URL = "sqlite:github-radar.db";
 
@@ -18,6 +18,14 @@ function toRepository(record: RepositoryRecord): Repository {
   return {
     ...record,
     topics: JSON.parse(record.topics || "[]") as string[],
+  };
+}
+
+function toRankedRepository(record: RepositoryRecord & { starGrowth: number | null; rank: number | null }): RankedRepository {
+  return {
+    ...toRepository(record),
+    starGrowth: record.starGrowth,
+    rank: record.rank,
   };
 }
 
@@ -366,6 +374,85 @@ export async function getRankings(period: RankingPeriod) {
     );
   } catch (error) {
     console.error("Failed to get rankings", error);
+    throw error;
+  }
+}
+
+export async function getRankedRepositories(period: RankingPeriod) {
+  try {
+    const db = await getDatabase();
+    const rows = await db.select<Array<RepositoryRecord & { starGrowth: number | null; rank: number | null }>>(
+      `
+        SELECT
+          repositories.id,
+          repositories.github_id as githubId,
+          repositories.full_name as fullName,
+          repositories.owner,
+          repositories.name,
+          repositories.description,
+          repositories.html_url as htmlUrl,
+          repositories.language,
+          repositories.topics,
+          repositories.license,
+          repositories.stars,
+          repositories.forks,
+          repositories.open_issues as openIssues,
+          repositories.created_at as createdAt,
+          repositories.pushed_at as pushedAt,
+          repositories.updated_at as updatedAt,
+          repositories.avatar_url as avatarUrl,
+          repo_rankings.star_growth as starGrowth,
+          repo_rankings.rank as rank
+        FROM repo_rankings
+        JOIN repositories ON repositories.id = repo_rankings.repo_id
+        LEFT JOIN ignored_repositories ON ignored_repositories.repo_id = repositories.id
+        WHERE repo_rankings.period = ? AND ignored_repositories.id IS NULL
+        ORDER BY repo_rankings.rank ASC
+      `,
+      [period],
+    );
+
+    return rows.map(toRankedRepository);
+  } catch (error) {
+    console.error("Failed to get ranked repositories", error);
+    throw error;
+  }
+}
+
+export async function getSavedRepositories() {
+  try {
+    const db = await getDatabase();
+    const rows = await db.select<Array<RepositoryRecord & { starGrowth: number | null; rank: number | null }>>(`
+      SELECT
+        repositories.id,
+        repositories.github_id as githubId,
+        repositories.full_name as fullName,
+        repositories.owner,
+        repositories.name,
+        repositories.description,
+        repositories.html_url as htmlUrl,
+        repositories.language,
+        repositories.topics,
+        repositories.license,
+        repositories.stars,
+        repositories.forks,
+        repositories.open_issues as openIssues,
+        repositories.created_at as createdAt,
+        repositories.pushed_at as pushedAt,
+        repositories.updated_at as updatedAt,
+        repositories.avatar_url as avatarUrl,
+        NULL as starGrowth,
+        NULL as rank
+      FROM saved_repositories
+      JOIN repositories ON repositories.id = saved_repositories.repo_id
+      LEFT JOIN ignored_repositories ON ignored_repositories.repo_id = repositories.id
+      WHERE ignored_repositories.id IS NULL
+      ORDER BY saved_repositories.saved_at DESC
+    `);
+
+    return rows.map(toRankedRepository);
+  } catch (error) {
+    console.error("Failed to get saved repositories", error);
     throw error;
   }
 }

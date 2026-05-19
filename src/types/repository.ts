@@ -44,3 +44,8 @@ export type IgnoredRepository = {
   ignoredAt: string;
   reason: string | null;
 };
+
+export type RankedRepository = Repository & {
+  starGrowth: number | null;
+  rank: number | null;
+};

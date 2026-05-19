@@ -272,3 +272,76 @@
 
 ### Open issues
 - Ranking service is not yet wired to UI or refresh actions.
+
+## 2026-05-19 — Phase 6: Frontend ranking UI
+
+### Completed
+- Added Zustand for UI state management.
+- Added UI types for radar tabs.
+- Added ranked repository type for combining repository data with ranking metadata.
+- Added database UI query helpers:
+  - `getRankedRepositories()`
+  - `getSavedRepositories()`
+- Added components:
+  - `AppShell`
+  - `TabBar`
+  - `SearchBar`
+  - `RepoCard`
+  - `RepoList`
+  - `EmptyState`
+  - `LoadingState`
+  - `SettingsModal`
+- Replaced the placeholder homepage with a 420x620 dark dashboard shell.
+- Added Today / Week / Month / AI / New / Saved tabs.
+- Added search by repository name, description, language, and topics.
+- Connected Refresh to:
+  - `fetchAndSaveRepositories()`
+  - `createTodaySnapshot()`
+  - `calculateAllRankings()`
+  - current tab reload
+- Connected Open GitHub to the Tauri opener plugin.
+- Connected Save to `saved_repositories`.
+- Connected Ignore to `ignored_repositories` and hides ignored items from the list.
+- Added Settings modal for storing the GitHub token in the local settings table.
+- Displays `N/A` when `starGrowth` is `null`.
+
+### Commands run
+- `npm install zustand`
+- `npm run typecheck`
+- `npm run tauri dev`
+- `git status`
+- `git diff`
+
+### Validation
+- `npm run typecheck`: passed.
+- `npm run tauri dev`: passed; app launched with the new UI.
+- `git status`: passed.
+- `git diff`: passed.
+
+### Files changed
+- `package.json`
+- `package-lock.json`
+- `src/App.tsx`
+- `src/App.css`
+- `src/components/AppShell.tsx`
+- `src/components/TabBar.tsx`
+- `src/components/SearchBar.tsx`
+- `src/components/RepoCard.tsx`
+- `src/components/RepoList.tsx`
+- `src/components/EmptyState.tsx`
+- `src/components/LoadingState.tsx`
+- `src/components/SettingsModal.tsx`
+- `src/store/useRadarStore.ts`
+- `src/types/ui.ts`
+- `src/types/repository.ts`
+- `src/services/database.ts`
+- `DEVLOG.md`
+
+### Status
+- Core ranking UI is connected to real services.
+- AI summary and content creation remain intentionally unimplemented.
+- Ready to enter Phase 7 after user approval.
+
+### Open issues
+- Tray Refresh still logs a placeholder and is not wired to the UI refresh pipeline.
+- Full visual interaction still needs manual confirmation in the desktop window.
