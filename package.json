@@ -2,6 +2,7 @@
   "name": "github-radar",
   "private": true,
   "version": "0.1.0",
+  "description": "Desktop menu bar app for tracking fast-growing GitHub repositories",
   "type": "module",
   "scripts": {
     "dev": "vite",

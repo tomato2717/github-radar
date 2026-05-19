@@ -77,13 +77,21 @@ npm run tauri dev    # Start Tauri desktop app
 
 ## Build / Package
 
-Build the Tauri desktop app:
+Build the Tauri desktop app for the current platform:
 
 ```bash
 npm run tauri build
 ```
 
-The output location depends on the host platform and Tauri bundle target.
+macOS builds produce an `.app` bundle and, when supported by the local Tauri toolchain, installer artifacts such as `.dmg` under `src-tauri/target/release/bundle/`.
+
+Windows builds should be run on Windows and can produce installer artifacts such as `.msi` or `.exe` under `src-tauri/target/release/bundle/` depending on the configured Tauri bundle targets.
+
+Current bundle metadata:
+
+- App name: `GitHub Radar`
+- Bundle identifier: `com.githubradar.desktop`
+- Icons: `src-tauri/icons/`
 
 ## FAQ
 

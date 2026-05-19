@@ -480,3 +480,43 @@
 
 ### Open issues
 - No known blockers.
+
+## 2026-05-19 — Phase 10: Packaging configuration
+
+### Completed
+- Set the Tauri product name to `GitHub Radar`.
+- Updated the bundle identifier to `com.githubradar.desktop`.
+- Kept the existing Tauri icon configuration using `src-tauri/icons/`.
+- Updated Rust package metadata with the app description and author.
+- Added the project description to `package.json`.
+- Expanded README packaging notes for macOS and Windows artifacts.
+- Confirmed macOS release packaging generates both `.app` and `.dmg` artifacts.
+
+### Commands run
+- `npm run typecheck`
+- `npm run tauri build`
+- `git status`
+- `git diff`
+
+### Validation
+- `npm run typecheck`: passed.
+- `npm run tauri build`: passed.
+- macOS `.app` bundle created at `src-tauri/target/release/bundle/macos/GitHub Radar.app`.
+- macOS `.dmg` installer created at `src-tauri/target/release/bundle/dmg/GitHub Radar_0.1.0_aarch64.dmg`.
+- `git status`: passed.
+- `git diff`: passed.
+
+### Files changed
+- `README.md`
+- `package.json`
+- `src-tauri/Cargo.toml`
+- `src-tauri/tauri.conf.json`
+- `DEVLOG.md`
+
+### Status
+- Packaging configuration is ready for macOS release builds.
+- Windows packaging remains configured through Tauri bundle targets and should be built on Windows.
+- No business code, database schema, ranking logic, or AI functionality was changed.
+
+### Open issues
+- No known blockers.
